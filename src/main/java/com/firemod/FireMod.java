@@ -1,6 +1,8 @@
 package com.firemod;
 
 import com.firemod.entity.ModEntities;
+import com.firemod.item.ModItems;
+import com.firemod.tab.ModTab;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
@@ -10,11 +12,11 @@ public class FireMod {
     public static final String MOD_ID = "firemod";
 
     public FireMod() {
-        FMLJavaModLoadingContext.get().getModEventBus()
-            .addListener(this::setup);
-        ModEntities.ENTITIES.register(
-            FMLJavaModLoadingContext.get().getModEventBus()
-        );
+        var bus = FMLJavaModLoadingContext.get().getModEventBus();
+        ModEntities.ENTITIES.register(bus);
+        ModItems.ITEMS.register(bus);
+        ModTab.TABS.register(bus);
+        bus.addListener(this::setup);
     }
 
     private void setup(final FMLCommonSetupEvent event) {
